@@ -34,7 +34,7 @@ st.markdown("""
 /* remove default streamlit padding */
 .block-container { padding-top: 2rem !important; padding-bottom: 2rem !important; }
 
-/* ── HEADER ── */
+/*  HEADER  */
 .hdr { text-align: center; padding: 2rem 0 0.5rem; }
 .hdr-title {
     font-family: 'Cormorant Garamond', serif;
@@ -53,14 +53,14 @@ st.markdown("""
     margin-top: 0.3rem;
 }
 
-/* ── DIVIDER ── */
+/*  DIVIDER  */
 .divider {
     border: none;
     border-top: 1px solid #2a2318;
     margin: 1.2rem 0;
 }
 
-/* ── CHIPS SECTION ── */
+/*  CHIPS SECTION  */
 .chips-label {
     font-size: 0.65rem;
     letter-spacing: 3px;
@@ -97,7 +97,7 @@ st.markdown("""
     background: rgba(201,169,110,0.07);
 }
 
-/* ── REAL CHIP BUTTONS (hidden, triggered by form) ── */
+/*  REAL CHIP BUTTONS (hidden, triggered by form)  */
 .chip-btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
 
 /* override Streamlit button inside chip container */
@@ -122,7 +122,7 @@ st.markdown("""
     background: rgba(201,169,110,0.07) !important;
 }
 
-/* ── CHAT BUBBLES ── */
+/*  CHAT BUBBLES  */
 .bot-row { display: flex; align-items: flex-start; gap: 0.7rem; margin: 0.9rem 0; }
 .bot-icon { color: #c9a96e; font-size: 0.9rem; margin-top: 0.25rem; flex-shrink: 0; }
 .bot-bubble {
@@ -155,7 +155,7 @@ st.markdown("""
     max-width: 78%;
 }
 
-/* ── INPUT ── */
+/*  INPUT  */
 .stTextInput > div > div > input {
     background: #1c1710 !important;
     border: 1px solid #2a2318 !important;
@@ -170,7 +170,7 @@ st.markdown("""
 }
 .stTextInput > div > div > input::placeholder { color: #3a3020 !important; }
 
-/* ── SEND BUTTON ── */
+/*  SEND BUTTON  */
 .send-btn button {
     background: #c9a96e !important;
     color: #16120e !important;
@@ -209,7 +209,7 @@ div[data-testid="stForm"] div[data-testid="column"]:last-child > div {
     margin-top: 0 !important;
 }
 
-/* ── CLEAR BUTTON ── */
+/*  CLEAR BUTTON  */
 .clear-btn button {
     background: transparent !important;
     border: 1px solid #2a2318 !important;
@@ -222,7 +222,7 @@ div[data-testid="stForm"] div[data-testid="column"]:last-child > div {
 }
 .clear-btn button:hover { color: #6a6050 !important; border-color: #3a3020 !important; }
 
-/* ── FOOTER ── */
+/*  FOOTER  */
 .footer {
     text-align: center;
     font-size: 0.65rem;
@@ -235,7 +235,7 @@ div[data-testid="stForm"] div[data-testid="column"]:last-child > div {
 </style>
 """, unsafe_allow_html=True)
 
-# ── FAQ DATA ─────────────────────────────────
+#  FAQ DATA 
 FAQ_DATA = [
     {"question": "How do I apply for admission?",
      "answer": "Apply through the university's Admissions portal on the official website. Fill out the online form, upload required documents (transcripts, ID, references), and pay the application fee. Applications are reviewed within 2–4 weeks."},
@@ -301,7 +301,7 @@ FAQ_DATA = [
      "answer": "Request via Student Portal → Academic Records. Standard: 5–7 business days. Express (2 days): +$15. Available electronically or by post."},
 ]
 
-# ── NLP ──────────────────────────────────────
+#  NLP 
 lemmatizer = WordNetLemmatizer()
 stop_words = set(stopwords.words('english'))
 
@@ -323,7 +323,7 @@ def get_answer(query, threshold=0.15):
         return faq_answers[idx], round(float(score) * 100, 1)
     return None, 0
 
-# ── SESSION STATE ─────────────────────────────
+#  SESSION STATE 
 if "messages" not in st.session_state:
     st.session_state.messages = [{
         "role": "bot", "score": None,
@@ -332,7 +332,7 @@ if "messages" not in st.session_state:
 if "pending" not in st.session_state:
     st.session_state.pending = None
 
-# ── PROCESS CHIP CLICK ────────────────────────
+#  PROCESS CHIP CLICK 
 if st.session_state.pending:
     q = st.session_state.pending
     st.session_state.pending = None
@@ -344,7 +344,7 @@ if st.session_state.pending:
         "score": score if ans else None
     })
 
-# ── HEADER ───────────────────────────────────
+#  HEADER 
 st.markdown("""
 <div class="hdr">
   <p class="hdr-title">UNI<span class="hdr-accent">.</span>BOT</p>
@@ -353,7 +353,7 @@ st.markdown("""
 <hr class="divider">
 """, unsafe_allow_html=True)
 
-# ── CHIPS — using columns with auto width trick ──
+#  CHIPS - using columns with auto width trick 
 suggestions = [
     "How do I register?",
     "Grants & Aid",
@@ -375,7 +375,7 @@ for i, s in enumerate(suggestions):
 
 st.markdown('<hr class="divider">', unsafe_allow_html=True)
 
-# ── CHAT ─────────────────────────────────────
+#  CHAT 
 for msg in st.session_state.messages:
     if msg["role"] == "bot":
         score_html = f'<div class="score-tag">confidence · {msg["score"]}%</div>' if msg.get("score") else ""
@@ -392,7 +392,7 @@ for msg in st.session_state.messages:
 
 st.markdown('<hr class="divider">', unsafe_allow_html=True)
 
-# ── INPUT ─────────────────────────────────────
+#  INPUT 
 with st.form(key="chat_form", clear_on_submit=True):
     c1, c2 = st.columns([5, 1])
     with c1:
@@ -413,7 +413,7 @@ if send and user_input.strip():
     })
     st.rerun()
 
-# ── CLEAR ────────────────────────────────────
+#  CLEAR 
 if len(st.session_state.messages) > 1:
     st.markdown('<div class="clear-btn">', unsafe_allow_html=True)
     if st.button("clear conversation"):
